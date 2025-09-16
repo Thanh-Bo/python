@@ -1,0 +1,212 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Book Store</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    </head>
+    <body>
+        <header>
+            <h1>Welcome to the Book Store</h1>
+            <nav>
+                <a href="#home">Home</a>        
+                <a href="#books">Books</a>
+                <a href="#cart">Cart</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <nav>
+                <a href="{{ url_for('category', category_name='Psychology') }}">Psychology</a>
+                <a href="{{ url_for('category', category_name='Money') }}">Money</a>
+                <a href="{{ url_for('category', category_name='Self-Improvement') }}">Self-Improvement</a>
+                <a href="{{ url_for('category', category_name='History') }}">History</a>
+            </nav>
+            <div class="user-nav">
+                {% if session['user'] %}
+                    <span>Welcome, {{ session['user'] }}!</span>
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                {% endif %}
+            </div>
+        </header>
+        <section id="search-section">
+            <input type="text" id="search-bar" placeholder="Search for books..." onkeyup="searchBooks()" />
+        </section>
+
+        <section id="home">
+            <h2>Featured Books</h2>
+            <div class="book-list" id="book-list">
+                <!-- Book 1 -->
+                <div class="book" data-title="Rich Dad Poor Dad" data-author="Robert T. Kiyosaki">
+                    <img src="{{ url_for('static', filename='images/rich-dad-poor-dad.png') }}" alt="Rich Dad Poor Dad">
+                    <h3>Rich Dad Poor Dad</h3>
+                    <p>Robert T. Kiyosaki</p>
+                    <p>Price: $10</p>
+                    <label>Quantity: <input type="number" id="quantity-book-1" value="1" min="1"></label>
+                    <button onclick="addToCart('Rich Dad Poor Dad', 10, document.getElementById('quantity-book-1').value)">Add to Cart</button>
+                </div>
+                <!-- Book 2 -->
+                <div class="book" data-title="The 48 Laws of Power" data-author="Robert Greene">
+                    <img src="{{ url_for('static', filename='images/48-laws.png') }}" alt="The 48 Laws of Power">
+                    <h3>The 48 Laws of Power</h3>
+                    <p>Robert Greene</p>
+                    <p>Price: $15</p>
+                    <label>Quantity: <input type="number" id="quantity-book-2" value="1" min="1"></label>
+                    <button onclick="addToCart('The 48 Laws of Power', 15, document.getElementById('quantity-book-2').value)">Add to Cart</button>
+                </div>
+                <!-- Book 3 -->
+                <div class="book" data-title="Atomic Habits" data-author="James Clear">
+                    <img src="{{ url_for('static', filename='images/atomic-habits.png') }}" alt="Atomic Habits">
+                    <h3>Atomic Habits</h3>
+                    <p>James Clear</p>
+                    <p>Price: $12</p>
+                    <label>Quantity: <input type="number" id="quantity-book-3" value="1" min="1"></label>
+                    <button onclick="addToCart('Atomic Habits', 12, document.getElementById('quantity-book-3').value)">Add to Cart</button>
+                </div>
+                <!-- Book 4 -->
+                <div class="book" data-title="Deep Work" data-author="Cal Newport">
+                    <img src="{{ url_for('static', filename='images/Deep-Work.jpeg') }}" alt="Deep Work">
+                    <h3>Deep Work</h3>
+                    <p>Cal Newport</p>
+                    <p>Price: $20</p>
+                    <label>Quantity: <input type="number" id="quantity-book-4" value="1" min="1"></label>
+                    <button onclick="addToCart('Deep Work', 20, document.getElementById('quantity-book-4').value)">Add to Cart</button>
+                </div>
+                <!-- Book 5 -->
+                <div class="book" data-title="Think and Grow Rich" data-author="Napoleon Hill">
+                    <img src="{{ url_for('static', filename='images/think-rich.jpg') }}" alt="Think and Grow Rich">
+                    <h3>Think and Grow Rich</h3>
+                    <p>Author: Napoleon Hill</p>
+                    <p>Price: $8</p>
+                    <label>Quantity: <input type="number" id="quantity-book-5" value="1" min="1"></label>
+                    <button onclick="addToCart('Think and Grow Rich', 8, document.getElementById('quantity-book-5').value)">Add to Cart</button>
+                </div>
+                <!-- Book 6 -->
+                <div class="book" data-title="The Mind of Leader" data-author="Rasmus Hougaard">
+                    <img src="{{ url_for('static', filename='images/leader.jpg') }}" alt="The Mind of Leader">
+                    <h3>The Mind of Leader</h3>
+                    <p>Author: Rasmus Hougaard</p>
+                    <p>Price: $18</p>
+                    <label>Quantity: <input type="number" id="quantity-book-6" value="1" min="1"></label>
+                    <button onclick="addToCart('The Mind of Leader', 18, document.getElementById('quantity-book-6').value)">Add to Cart</button>
+                </div>
+                <!-- Book 7 -->
+                <div class="book" data-title="The Richest Man in Babylon" data-author="George S. Clason">
+                    <img src="{{ url_for('static', filename='images/richest-man.jpeg') }}" alt="The Richest Man in Babylon">
+                    <h3>The Richest Man in Babylon</h3>
+                    <p>Author: George S. Clason</p>
+                    <p>Price: $25</p>
+                    <label>Quantity: <input type="number" id="quantity-book-7" value="1" min="1"></label>
+                    <button onclick="addToCart('The Richest Man in Babylon', 25, document.getElementById('quantity-book-7').value)">Add to Cart</button>
+                </div>
+                <!-- Book 8 -->
+                <div class="book" data-title="The 12 Week Year" data-author="Brian P. Morgan">
+                    <img src="{{ url_for('static', filename='images/12-weeks.png') }}" alt="The 12 Week Year">
+                    <h3>The 12 Week Year</h3>
+                    <p>Author: Brian P. Morgan</p>
+                    <p>Price: $30</p>
+                    <label>Quantity: <input type="number" id="quantity-book-8" value="1" min="1"></label>
+                    <button onclick="addToCart('The 12 Week Year', 30, document.getElementById('quantity-book-8').value)">Add to Cart</button>
+                </div>
+                <!-- Book 9 -->
+                <div class="book" data-title="7 Habits of Highly Effective People" data-author="Stephen R. Covey">
+                    <img src="{{ url_for('static', filename='images/7habit-of-highly-effective-people.jpg') }}" alt="7 Habits of Highly Effective People">
+                    <h3>7 Habits of Highly Effective People</h3>
+                    <p>Author: Stephen R. Covey</p>
+                    <p>Price: $30</p>
+                    <label>Quantity: <input type="number" id="quantity-book-9" value="1" min="1"></label>
+                    <button onclick="addToCart('7 Habits of Highly Effective People', 30, document.getElementById('quantity-book-9').value)">Add to Cart</button>
+                </div>
+
+                <!-- Book 10 -->
+                <div class="book" data-title="The Psychology of Money" data-author="Morgan Housel">
+                    <img src="{{ url_for('static', filename='images/money.jpg') }}" alt="The Psychology of Money">
+                    <h3>The Psychology of Money</h3>
+                    <p>Author: Morgan Housel</p>
+                    <p>Price: $30</p>
+                    <label>Quantity: <input type="number" id="quantity-book-10" value="1" min="1"></label>
+                    <button onclick="addToCart('The Psychology of Money', 30, document.getElementById('quantity-book-10').value)">Add to Cart</button>
+                </div>
+
+                <!-- Book 11 -->
+                <div class="book" data-title="Sapiens: A Brief History of Humankind" data-author="Yuval Noah Harari">
+                    <img src="{{ url_for('static', filename='images/sapiens.webp') }}" alt="Sapiens: A Brief History of Humankind">
+                    <h3>Sapiens: A Brief History of Humankind</h3>
+                    <p>Author: Yuval Noah Harari</p>
+                    <p>Price: $30</p>
+                    <label>Quantity: <input type="number" id="quantity-book-11" value="1" min="1"></label>
+                    <button onclick="addToCart('Sapiens: A Brief History of Humankind', 30, document.getElementById('quantity-book-11').value)">Add to Cart</button>
+                </div>
+
+                <!-- Book 12 -->
+                <div class="book" data-title="The Alchemist" data-author="Paulo Coelho">
+                    <img src="{{ url_for('static', filename='images/The-Alchemist.jpg') }}" alt="The Alchemist">
+                    <h3>The Alchemist</h3>
+                    <p>Author: Paulo Coelho</p>
+                    <p>Price: $30</p>
+                    <label>Quantity: <input type="number" id="quantity-book-12" value="1" min="1"></label>
+                    <button onclick="addToCart('The Alchemist', 30, document.getElementById('quantity-book-12').value)">Add to Cart</button>
+                </div>
+
+                <!-- Book 13 -->
+                <div class="book" data-title="The Power of Habit" data-author="Charles Duhigg">
+                    <img src="{{ url_for('static', filename='images/the-power-of-habit.jpg') }}" alt="The Power of Habit">
+                    <h3>The Power of Habit</h3>
+                    <p>Author: Charles Duhigg</p>
+                    <p>Price: $30</p>
+                    <label>Quantity: <input type="number" id="quantity-book-13" value="1" min="1"></label>
+                    <button onclick="addToCart('The Power of Habit', 30, document.getElementById('quantity-book-13').value)">Add to Cart</button>
+                </div>
+
+                <!-- Book 14 -->
+                <div class="book" data-title="How To Win Friends and Influence People" data-author="Dale Carnegie">
+                    <img src="{{ url_for('static', filename='images/how-to-win-friends.jpg') }}" alt="How To Win Friends and Influence People">
+                    <h3>How To Win Friends and Influence People</h3>
+                    <p>Author: Dale Carnegie</p>
+                    <p>Price: $30</p>
+                    <label>Quantity: <input type="number" id="quantity-book-14" value="1" min="1"></label>
+                    <button onclick="addToCart('How To Win Friends and Influence People', 30, document.getElementById('quantity-book-14').value)">Add to Cart</button>
+                </div>
+
+                <!-- Book 15 -->
+                <div class="book" data-title="Man Search for Meaning" data-author="Viktor E. Frankl">
+                    <img src="{{ url_for('static', filename='images/man\'s-search-for-meaning.jpg') }}" alt="Man's Search for Meaning">
+
+                    <h3>Man's Search for Meaning</h3>
+                    <p>Author: Viktor E. Frankl</p>
+                    <p>Price: $30</p>
+                    <label>Quantity: <input type="number" id="quantity-book-15" value="1" min="1"></label>
+                    <button onclick="addToCart('Man Search for Meaning', 30, document.getElementById('quantity-book-15').value)">Add to Cart</button>
+                </div>
+
+                <!-- Book 16 -->
+                <div class="book" data-title="Mindset: The New Psychology of Success" data-author="Carol Dweck">
+                    <img src="{{ url_for('static', filename='images/new-psychology-of-success.webp') }}" alt="Mindset: The New Psychology of Success">
+                    <h3>Mindset: The New Psychology of Success</h3>
+                    <p>Author: Carol Dweck</p>
+                    <p>Price: $30</p>
+                    <label>Quantity: <input type="number" id="quantity-book-16" value="1" min="1"></label>
+                    <button onclick="addToCart('Mindset: The New Psychology of Success', 30, document.getElementById('quantity-book-16').value)">Add to Cart</button>
+                </div>
+
+            </div>
+        </section>
+        
+        
+
+
+        <section id="cart">
+            <h2>Your Cart</h2>
+            <ul id="cart-items"></ul>
+            <p>Total: $<span id="total-price">0</span></p>
+            <button onclick="checkout()">Checkout</button>
+        </section>  
+        <footer>
+            <p>Contact us at: support@bookstore.com</p>
+        </footer>
+
+        <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    </body>
+    </html>

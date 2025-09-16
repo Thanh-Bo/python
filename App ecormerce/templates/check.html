@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang = "en">
+<head>
+    <meta charset = "UTF-8" > 
+    <meta name = "viewport" content = "width= device-width, initial-scale = 1.0">
+    <title>Book Store</title>
+    <link rel = "stylesheet" href = "{{ url_for('static', filename= 'css/styles2.css')}}">
+
+</head>
+<style>
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: whitesmoke;
+    color : black;
+}
+header { 
+    background-color: #333;
+    color : white ;
+    text-align: center;
+    padding : 20px 30px; 
+    
+}
+header h1{
+    font-size: 2.5rem;
+    letter-spacing: 2px;
+}
+nav{
+   margin : 30px;
+}
+nav a { 
+    color : white;
+    padding : 10px;
+    margin : 20px;
+    text-decoration: none;
+    border-radius: 10px;
+    background-color: purple;
+}
+nav a:hover { 
+    color : black;
+    /* transform: scale(5); */
+}
+#search-section { 
+    text-align : center;
+}
+#search-bar { 
+    width : 50% ; 
+    padding : 10px ; 
+    border-radius : 10px;
+    margin : 10px;
+    background-color: white;
+}
+.book-list{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    /* margin : 20px; */
+}
+.book { 
+    background-color: white;
+    padding : 20px ; 
+    margin : 20px;
+    border-radius: 10px;
+    width: 20%;
+    text-align: center;      
+}
+.book:hover { 
+    transform: scale(1.02);
+}
+.book img { 
+    border-radius: 10px;
+    width: 100%;
+    
+}
+button { 
+    background-color: #333;
+    margin : 10px;
+    padding : 10px;
+    color : white;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover { 
+    background-color: #444;
+}
+footer { 
+    background-color: #333;
+    text-align: center;
+    padding: 20px;
+    margin : 20px;
+    color : white;
+    width: 100%;
+}
+#cart{
+    background-color: white;
+    width: auto;
+    height: 20%;
+    top : 20px;
+    right : 20px;
+    border-radius: 10px;
+    padding : 10px;
+    border: 2px solid black;
+    position: absolute;
+}
+#cart-items{
+    list-style: none;
+}
+</style>
+
+<body>
+    <header>
+    <h1>Welcome to the Book Store</h1>
+    <nav>
+        <a href ="#home">Home</a>
+        <a href = "#books">Book</a>
+        <a href = "#cart" > Cart</a>
+        <a href = "contact">Contact</a>
+    </nav>
+
+    </header>
+    <section id = "search-section">
+        <input type = 'text' id = 'search-bar' placeholder="Search for book .... " onkeyup= "searchBooks()">
+    </section>
+        <h2>Feature Books</h2>
+        <div class = "book-list" id = "book-list">
+            <div class = "book" data-title = "Rich Dad Poor Dad" data-author = 'Robert T.Kiyosaki'> 
+                <img src="rich-dad-poor-dad-copy.png" alt="Rich Dad Poor Dad">
+                <h3>Rich Dad Poor Dad</h3>
+                <p>Author : Rober T.Kiyosaki</p>
+                <p>Price : $20</p>
+                <label>Quantity : <input type = "number" id = "quantity-book1" value = "1" min = "1">  </label>
+                <button>Add to Cart</button>
+            </div>
+            <div class = "book" data-title = "The Richest Man in Babylon" data-author = 'George S. Clason'> 
+                <img src="richest-man-copy.jpeg" alt="The Richest Man in Babylon">
+                <h3>Rich Dad Poor Dad</h3>
+                <p>Author : Rober T.Kiyosaki</p>
+                <p>Price : $20</p>
+                <label>Quantity : <input type = "number" id = "quantity-book2" value = "1" min = "1">  </label>
+                <button>Add to Cart</button>
+            </div>
+            <div class = "book" data-title = "The Psychology of Money" data-author = 'Morgan Housel'> 
+                <img src="money-copy.jpg" alt="The Psychology of Money">
+                <h3>Rich Dad Poor Dad</h3>
+                <p>Author : Rober T.Kiyosaki</p>
+                <p>Price : $20</p>
+                <label>Quantity : <input type = "number" id = "quantity-book3" value = "1" min = "1">  </label>
+                <button>Add to Cart</button>
+            </div>
+        </div>
+    <section id = 'cart' >
+        <h2>Your cart</h2>
+        <ul id = 'cart-items'></ul>
+        <p>Total : </p>
+        <button>Checkout</button>
+    </section>
+    <footer>
+        <p>If there is any problem , contact me for help</p>
+    </footer>
+   
+</body>
+</html>
